@@ -1,16 +1,16 @@
 {
-  "updates": [ ... ] }
+  "updates": [
     {
-      "title": "[Sample Update] Scope of Judicial Review in Administrative Action",
-      "citation": "W.P.(C) No. XXXX of 2026",
+      "title": "Gulshan Kumar Singh v. State of Jharkhand",
+      "citation": "Cr.M.P. No. 549 of 2026",
       "court": "High Court of Jharkhand, Ranchi",
-      "date": "29 Dec 2026",
+      "date": "1.12.2026",
       "year": "2026",
-      "category": "Constitutional & Writ",
-      "bench": "Division Bench",
-      "issue": "Replace this sample entry via your CMS Login (admin/) with a real ruling summary.",
-      "held": "State the Court's holding, statutory provisions interpreted, and final directions in neutral, informational language.",
-      "link": ""
+      "category": "Criminal Law",
+      "bench": "Anil Kumar Choudhary, J.",
+      "issue": "Cognizance taken under Explosives Act, 1884, instead of the Explosive Substances Act, 1908,",
+      "held": "The Jharkhand High Court has set aside a cognizance order passed by the Chief Judicial Magistrate (CJM), Palamau, after finding that the Magistrate had mistakenly taken cognizance of offences under the Explosives Act, 1884, instead of the Explosive Substances Act, 1908, under which the police had filed the chargesheet. The Court described the Magistrate's conduct as “lackadaisical” and observed that the order had been passed in a careless manner.",
+      "link": "https://www.livelaw.in/high-court/jharkhand-high-court/jharkhand-hc-sets-aside-cjms-cognizance-order-for-confusing-explosives-act-with-explosive-substances-act-calls-his-conduct-lackadaisical-560934"
     }
   ]
 }
