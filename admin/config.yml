@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: prakharharit/pravyas
+  repo: pravya-legal/pravya
   branch: main
 
 media_folder: uploads
