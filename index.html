@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pravya's | Advocates & Legal Consultants — Ranchi, Jharkhand</title>
+    <meta name="description" content="Pravya's is a law firm based in Ranchi, Jharkhand, with chambers at Dhurwa, Morabadi, and the High Court of Jharkhand.">
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --stone-bg: #F6F3EC;
+            --ivory-tint: #FCF9F3;
+            --ink-deep: #071324;
+            --ink-navy: #122A4E;
+            --ink-sapphire: #1C437A;
+            --ink-slate: #4A5568;
+            --gold: #B6822E;
+            --gold-bright: #D8A852;
+            --gold-soft: #F9EFE0;
+            --crimson-accent: #9E3430;
+            --hairline: #E2DACB;
+            --shadow-sm: 0 8px 24px rgba(7, 19, 36, 0.06);
+            --shadow-lg: 0 22px 48px rgba(7, 19, 36, 0.13);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--white);
+            color: var(--ink-deep);
+            line-height: 1.7;
+            font-size: 15.5px;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        /* --- Reading Progress Bar --- */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--ink-sapphire), var(--gold-bright), var(--crimson-accent));
+            z-index: 9998;
+            transition: width 0.1s linear;
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Khaitan-Style BCI Disclaimer Gate --- */
+        .bci-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 19, 36, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 1;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .bci-modal-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .bci-modal {
+            background: linear-gradient(180deg, var(--white) 0%, var(--ivory-tint) 100%);
+            max-width: 720px;
+            width: 100%;
+            padding: 2.75rem;
+            border-radius: 10px;
+            border-top: 5px solid var(--gold);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+            max-height: 92vh;
+            overflow-y: auto;
+            transform: scale(1) translateY(0);
+            transition: transform 0.35s var(--ease-out);
+        }
+
+        .bci-modal-overlay.hidden .bci-modal {
+            transform: scale(0.96) translateY(12px);
+        }
+
+        .bci-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.15rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .bci-modal-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .bci-modal-brand img {
+            height: 40px;
+            width: auto;
+            mix-blend-mode: multiply;
+        }
+
+        .bci-modal h2 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--ink-deep);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .bci-modal p,
+        .bci-modal ul {
+            font-size: 0.9rem;
+            color: var(--ink-slate);
+            margin-bottom: 1rem;
+        }
+
+        .bci-modal ul {
+            padding-left: 1.2rem;
+        }
+
+        .bci-modal li {
+            margin-bottom: 0.45rem;
+        }
+
+        .bci-accept-check {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.9rem 1rem;
+            background: var(--stone-bg);
+            border: 1px solid var(--hairline);
+            border-radius: 6px;
+            margin: 1.25rem 0 1.5rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-deep);
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .bci-accept-check:hover {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+        }
+
+        .bci-accept-check input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        .bci-error-msg {
+            display: none;
+            color: #B91C1C;
+            font-size: 0.83rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .bci-modal-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* --- Editorial Buttons --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.75rem;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all 0.3s var(--ease-out);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn .arrow {
+            display: inline-block;
+            transition: transform 0.25s var(--ease-out);
+        }
+
+        .btn:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+            color: var(--ink-deep);
+            box-shadow: 0 8px 22px rgba(182, 130, 46, 0.32);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(216, 168, 82, 0.45);
+        }
+
+        .btn-dark {
+            background: linear-gradient(135deg, var(--ink-deep) 0%, var(--ink-sapphire) 100%);
+            color: var(--white);
+        }
+
+        .btn-dark:hover:not(:disabled) {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+            color: var(--ink-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(182, 130, 46, 0.28);
+        }
+
+        .btn-dark:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-outline-light {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--white);
+            border-color: rgba(216, 168, 82, 0.48);
+        }
+
+        .btn-outline-light:hover {
+            background: rgba(216, 168, 82, 0.16);
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: var(--ink-deep);
+            border-color: var(--hairline);
+        }
+
+        .btn-outline-dark:hover {
+            border-color: var(--ink-deep);
+            background: var(--stone-bg);
+        }
+
+        .btn-sm {
+            padding: 0.62rem 1.2rem;
+            font-size: 0.72rem;
+        }
+
+        /* --- Sleek Sticky Header --- */
+        header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--hairline);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: box-shadow 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 8px 28px rgba(7, 19, 36, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.7rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+            background: linear-gradient(180deg, var(--white) 0%, var(--ivory-tint) 100%);
+            border: 1px solid var(--hairline);
+            border-radius: 8px;
+            padding: 0.42rem 0.95rem 0.38rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .brand::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ink-sapphire), var(--gold-bright), var(--crimson-accent));
+        }
+
+        .brand:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 24px rgba(7, 19, 36, 0.1);
+        }
+
+        .brand-monogram {
+            height: 36px;
+            width: auto;
+            mix-blend-mode: multiply;
+            transition: transform 0.3s ease;
+        }
+
+        .brand:hover .brand-monogram {
+            transform: scale(1.06);
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--hairline);
+        }
+
+        .brand-logo {
+            height: 42px;
+            width: auto;
+            display: block;
+            mix-blend-mode: multiply;
+        }
+
+        .brand-fallback {
+            display: none;
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--ink-deep);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.9rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--ink-deep);
+            font-size: 0.77rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            position: relative;
+            padding: 0.3rem 0;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--crimson-accent));
+            transition: width 0.3s var(--ease-out);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--ink-deep);
+        }
+
+        /* --- Hero Showcase --- */
+        .hero {
+            background:
+                radial-gradient(circle at 82% 18%, rgba(216, 168, 82, 0.24), transparent 46%),
+                radial-gradient(circle at 12% 82%, rgba(28, 67, 122, 0.55), transparent 52%),
+                linear-gradient(125deg, #06101E 0%, #0E2343 56%, #173A6E 100%);
+            color: var(--white);
+            padding: 4.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(216, 168, 82, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(216, 168, 82, 0.05) 1px, transparent 1px);
+            background-size: 56px 56px;
+            pointer-events: none;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            animation: floatOrb 10s ease-in-out infinite alternate;
+        }
+
+        .hero-orb-gold {
+            width: 340px;
+            height: 340px;
+            background: rgba(216, 168, 82, 0.16);
+            top: -80px;
+            right: 12%;
+        }
+
+        .hero-orb-crimson {
+            width: 280px;
+            height: 280px;
+            background: rgba(158, 52, 48, 0.16);
+            bottom: -90px;
+            left: 5%;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(22px, -18px) scale(1.08); }
+        }
+
+        .hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 3.5rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.35rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(216, 168, 82, 0.15);
+            border: 1px solid rgba(216, 168, 82, 0.42);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold-bright);
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.35); }
+        }
+
+        .hero-slides-wrap {
+            min-height: 225px;
+        }
+
+        .hero-slide {
+            display: none;
+        }
+
+        .hero-slide.active {
+            display: block;
+            animation: slideMorph 0.65s var(--ease-out);
+        }
+
+        @keyframes slideMorph {
+            from { opacity: 0; transform: translateY(16px); filter: blur(3px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.65rem, 5vw, 4.15rem);
+            font-weight: 600;
+            line-height: 1.07;
+            color: var(--white);
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero h1 em {
+            color: var(--gold-bright);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            font-size: 1.02rem;
+            color: #D5E0EE;
+            max-width: 600px;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.35rem;
+        }
+
+        .hero-pillars {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 1.2rem;
+        }
+
+        .pillar-btn {
+            background: none;
+            border: none;
+            color: #94A3B8;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            padding: 0.4rem 0 0.6rem;
+            position: relative;
+            transition: color 0.25s ease;
+            text-align: left;
+        }
+
+        .pillar-btn span {
+            color: var(--gold-bright);
+            margin-right: 0.35rem;
+        }
+
+        .pillar-btn::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-bright), var(--crimson-accent));
+        }
+
+        .pillar-btn.active {
+            color: var(--white);
+        }
+
+        .pillar-btn.active::after {
+            animation: pillarProgress 5.5s linear forwards;
+        }
+
+        .hero:hover .pillar-btn.active::after {
+            animation-play-state: paused;
+        }
+
+        @keyframes pillarProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .pillar-btn:hover {
+            color: var(--white);
+        }
+
+        /* White-Themed Soft-Cornered Rectangular Crest Box */
+        .hero-crest-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FBF9F4 100%);
+            border: 2px solid var(--gold-bright);
+            border-radius: 14px;
+            padding: 1.55rem;
+            text-align: center;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(216, 168, 82, 0.25);
+            transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+        }
+
+        .hero-crest-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55), 0 0 28px rgba(216, 168, 82, 0.25);
+        }
+
+        .crest-logo-box {
+            background: var(--stone-bg);
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            padding: 1.15rem 1rem 0.95rem;
+            margin-bottom: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.25s ease;
+        }
+
+        .crest-logo-box:hover {
+            border-color: var(--gold);
+        }
+
+        .crest-logo-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ink-sapphire), var(--gold-bright), var(--crimson-accent));
+        }
+
+        .hero-monogram {
+            width: 108px;
+            max-width: 100%;
+            height: auto;
+            mix-blend-mode: multiply;
+            margin: 0 auto 0.3rem;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .crest-logo-box:hover .hero-monogram {
+            transform: scale(1.04);
+        }
+
+        .hero-logo-inset {
+            width: 155px;
+            max-width: 100%;
+            height: auto;
+            mix-blend-mode: multiply;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .crest-subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            text-align: center;
+        }
+
+        .crest-subject-item {
+            background: var(--stone-bg);
+            border: 1px solid var(--hairline);
+            border-top: 3px solid var(--gold);
+            border-radius: 10px;
+            padding: 0.75rem 0.65rem;
+            transition: transform 0.25s var(--ease-out), border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .crest-subject-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+            background: var(--white);
+        }
+
+        .crest-subject-item.full-span {
+            grid-column: 1 / -1;
+        }
+
+        .crest-subject-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--gold-soft);
+            border: 1px solid rgba(182, 130, 46, 0.35);
+            color: var(--ink-navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.35rem;
+            transition: all 0.25s ease;
+        }
+
+        .crest-subject-item:hover .crest-subject-icon {
+            background: var(--ink-navy);
+            color: var(--gold-bright);
+        }
+
+        .crest-subject-label {
+            display: block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 0.12rem;
+        }
+
+        .crest-subject-value {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink-deep);
+            line-height: 1.22;
+        }
+
+        /* --- Architectural Band Layout --- */
+        section {
+            padding: 5.5rem 2rem;
+        }
+
+        .band-white {
+            background: var(--white);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .band-stone {
+            background: linear-gradient(180deg, var(--stone-bg) 0%, #EFE9DC 100%);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .editorial-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: end;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--hairline);
+            margin-bottom: 3rem;
+        }
+
+        .section-num {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--crimson-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.15rem, 3.8vw, 3rem);
+            color: var(--ink-deep);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .editorial-lead {
+            color: var(--ink-slate);
+            font-size: 0.98rem;
+            max-width: 520px;
+            justify-self: end;
+        }
+
+        /* --- 01 / Firm Overview Boxes --- */
+        .firm-boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .editorial-card {
+            background: var(--white);
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s var(--ease-out);
+        }
+
+        .band-white .editorial-card {
+            background: linear-gradient(180deg, var(--white) 0%, var(--ivory-tint) 100%);
+        }
+
+        .editorial-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ink-sapphire), var(--gold-bright), var(--crimson-accent));
+            transform: scaleX(0.92);
+            transform-origin: left;
+            transition: transform 0.35s var(--ease-out);
+        }
+
+        .editorial-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .editorial-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.15rem;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--gold-soft);
+            border: 1px solid rgba(182, 130, 46, 0.35);
+            color: var(--ink-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s var(--ease-out);
+        }
+
+        .editorial-card:hover .card-icon {
+            background: linear-gradient(135deg, var(--ink-deep), var(--ink-sapphire));
+            color: var(--gold-bright);
+            border-color: var(--ink-sapphire);
+            transform: rotate(-4deg) scale(1.06);
+        }
+
+        .card-index {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.14em;
+        }
+
+        .editorial-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--ink-deep);
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+            line-height: 1.2;
+        }
+
+        .editorial-card p {
+            font-size: 0.9rem;
+            color: var(--ink-slate);
+        }
+
+        /* --- 02 / Areas of Practice --- */
+        .practice-filter-bar {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.15rem;
+        }
+
+        .filter-pill {
+            background: var(--white);
+            border: 1px solid var(--hairline);
+            border-radius: 999px;
+            padding: 0.58rem 1.3rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--ink-deep);
+            cursor: pointer;
+            transition: all 0.25s var(--ease-out);
+        }
+
+        .filter-pill.active,
+        .filter-pill:hover {
+            background: linear-gradient(135deg, var(--ink-deep) 0%, var(--ink-sapphire) 100%);
+            color: var(--gold-bright);
+            border-color: var(--ink-sapphire);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(7, 19, 36, 0.15);
+        }
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.45rem;
+        }
+
+        .practice-grid .editorial-card {
+            animation: cardPopIn 0.4s var(--ease-out);
+        }
+
+        @keyframes cardPopIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .practice-grid .editorial-card.hidden {
+            display: none;
+        }
+
+        .updates-cta-bar {
+            margin-top: 2.5rem;
+            padding: 1.65rem 2rem;
+            background: var(--white);
+            border: 1px solid var(--hairline);
+            border-left: 4px solid var(--gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .updates-cta-bar h4 {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            color: var(--ink-deep);
+        }
+
+        .updates-cta-bar p {
+            font-size: 0.88rem;
+            color: var(--ink-slate);
+        }
+
+        /* --- 03 / Partners --- */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.25rem;
+        }
+
+        .partner-card {
+            background: linear-gradient(180deg, var(--white) 0%, var(--ivory-tint) 100%);
+            border: 1px solid var(--hairline);
+            border-top: 5px solid var(--gold);
+            border-radius: 12px;
+            padding: 2.25rem;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            grid-template-columns: 165px 1fr;
+            gap: 1.85rem;
+            align-items: start;
+            transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.3s ease;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+        }
+
+        .partner-photo-wrap {
+            width: 165px;
+            aspect-ratio: 4 / 4.8;
+            border-radius: 10px;
+            border: 2px solid var(--gold-bright);
+            background: linear-gradient(135deg, #E8EEF7, var(--gold-soft));
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(7, 19, 36, 0.12);
+        }
+
+        .partner-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.5s var(--ease-out);
+        }
+
+        .partner-card:hover .partner-photo-wrap img {
+            transform: scale(1.05);
+        }
+
+        .partner-initials {
+            display: none;
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--ink-navy);
+        }
+
+        .partner-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.95rem;
+            color: var(--ink-deep);
+            line-height: 1.1;
+        }
+
+        .partner-role {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--crimson-accent);
+            background: var(--gold-soft);
+            border: 1px solid rgba(182, 130, 46, 0.35);
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+            font-weight: 700;
+            margin: 0.4rem 0 1rem;
+        }
+
+        .partner-subbox {
+            background: var(--white);
+            border: 1px solid var(--hairline);
+            border-radius: 8px;
+            padding: 0.75rem 0.95rem;
+            font-size: 0.87rem;
+            color: var(--ink-slate);
+            margin-bottom: 0.65rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .partner-subbox:hover {
+            border-color: var(--gold);
+        }
+
+        .partner-subbox strong {
+            color: var(--ink-deep);
+            font-weight: 600;
+        }
+
+        .partner-subbox a {
+            color: var(--ink-sapphire);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .partner-subbox a:hover {
+            color: var(--gold);
+        }
+
+        .partner-actions {
+            margin-top: 1rem;
+        }
+
+        /* --- 04 / Contact, Offices & Maps --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 1.15fr;
+            gap: 2.75rem;
+            align-items: start;
+        }
+
+        .contact-boxes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem;
+        }
+
+        .contact-box {
+            background: var(--white);
+            border: 1px solid var(--hairline);
+            border-top: 4px solid var(--ink-sapphire);
+            border-radius: 10px;
+            padding: 1.45rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .contact-box:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+        }
+
+        .contact-box.gold-top {
+            border-top-color: var(--gold);
+        }
+
+        .contact-box.crimson-top {
+            border-top-color: var(--crimson-accent);
+        }
+
+        .contact-box.full-span {
+            grid-column: 1 / -1;
+        }
+
+        .contact-box h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-box p,
+        .contact-box a {
+            color: var(--ink-deep);
+            text-decoration: none;
+            font-size: 0.91rem;
+            line-height: 1.58;
+        }
+
+        .contact-box a:hover {
+            color: var(--gold);
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.85rem;
+            font-size: 0.75rem !important;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            color: var(--ink-sapphire) !important;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .map-link:hover {
+            color: var(--crimson-accent) !important;
+            transform: translateX(3px);
+        }
+
+        /* --- Query Box --- */
+        .contact-form {
+            background: var(--white);
+            padding: 2.35rem;
+            border: 1px solid var(--hairline);
+            border-top: 5px solid var(--gold);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .contact-form.pulse-highlight {
+            animation: formPulse 0.8s var(--ease-out);
+        }
+
+        @keyframes formPulse {
+            0% { box-shadow: 0 0 0 0 rgba(216, 168, 82, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(216, 168, 82, 0.14); }
+            100% { box-shadow: var(--shadow-sm); }
+        }
+
+        .contact-form-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .contact-form-head img {
+            height: 40px;
+            width: auto;
+            mix-blend-mode: multiply;
+        }
+
+        .contact-form h3 {
+            font-family: var(--font-serif);
+            font-size: 1.9rem;
+            color: var(--ink-deep);
+            line-height: 1.1;
+        }
+
+        .contact-form-sub {
+            font-size: 0.85rem;
+            color: var(--ink-slate);
+            margin-top: 0.2rem;
+        }
+
+        .desk-banner {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(90deg, var(--gold-soft), var(--ivory-tint));
+            border: 1px solid rgba(182, 130, 46, 0.35);
+            border-left: 3px solid var(--gold);
+            border-radius: 6px;
+            padding: 0.6rem 0.9rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.82rem;
+            color: var(--ink-deep);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .desk-banner.switching {
+            opacity: 0.35;
+            transform: translateX(6px);
+        }
+
+        .desk-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--crimson-accent);
+            flex-shrink: 0;
+            animation: pulseDot 2s infinite;
+        }
+
+        .form-group {
+            margin-bottom: 1.05rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            color: var(--ink-deep);
+            margin-bottom: 0.35rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.76rem 0.95rem;
+            border: 1px solid var(--hairline);
+            border-radius: 6px;
+            background: var(--ivory-tint);
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            color: var(--ink-deep);
+            transition: all 0.25s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(182, 130, 46, 0.16);
+        }
+
+        .honeypot-field {
+            display: none !important;
+        }
+
+        .form-note {
+            font-size: 0.78rem;
+            color: var(--ink-slate);
+            margin-top: 0.9rem;
+        }
+
+        .form-status {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            font-size: 0.87rem;
+            display: none;
+            border-left: 4px solid transparent;
+            animation: slideMorph 0.35s var(--ease-out);
+        }
+
+        .form-status.success {
+            display: block;
+            background: #ECFDF5;
+            color: #065F46;
+            border-left-color: #10B981;
+        }
+
+        .form-status.error {
+            display: block;
+            background: #FEF2F2;
+            color: #991B1B;
+            border-left-color: #EF4444;
+        }
+
+        /* --- Embedded Maps --- */
+        .maps-section-wrap {
+            margin-top: 3rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .maps-title {
+            font-family: var(--font-serif);
+            font-size: 1.9rem;
+            color: var(--ink-deep);
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .maps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+        }
+
+        .map-card {
+            background: var(--white);
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+        }
+
+        .map-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-card-header {
+            padding: 1rem 1.35rem;
+            background: linear-gradient(90deg, var(--ink-deep) 0%, var(--ink-sapphire) 100%);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .map-card-header h4 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .map-card-header a {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold-bright);
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid rgba(216, 168, 82, 0.5);
+            border-radius: 999px;
+            padding: 0.3rem 0.85rem;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .map-card-header a:hover {
+            background: var(--gold-bright);
+            color: var(--ink-deep);
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 265px;
+            border: 0;
+            display: block;
+        }
+
+        /* --- Dark Editorial Footer --- */
+        footer {
+            background: linear-gradient(135deg, #050E1B 0%, #0D203C 100%);
+            color: #CBD5E1;
+            padding: 3.5rem 2rem 2.25rem;
+            border-top: 4px solid var(--gold);
+            font-size: 0.85rem;
+        }
+
+        .footer-top {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-crest-badge {
+            background: var(--ivory-tint);
+            padding: 0.5rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            transition: transform 0.25s ease;
+        }
+
+        .footer-crest-badge:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer-crest-badge img {
+            height: 34px;
+            width: auto;
+            mix-blend-mode: multiply;
+        }
+
+        .footer-locations {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--gold-bright);
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 1.5rem auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: #94A3B8;
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom a {
+            color: var(--gold-bright);
+            text-decoration: underline;
+            cursor: pointer;
+            margin-left: 1.25rem;
+        }
+
+        /* --- Reduced Motion --- */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .hero-inner,
+            .editorial-header,
+            .partners-grid,
+            .contact-layout,
+            .maps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .editorial-lead {
+                justify-self: start;
+            }
+
+            .firm-boxes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 1.25rem;
+            }
+
+            .nav-container {
+                padding: 0.65rem 1.25rem;
+            }
+
+            .brand-monogram,
+            .brand-divider {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 1.5rem;
+                border-bottom: 2px solid var(--gold);
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .partner-card {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-boxes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-slides-wrap {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body class="modal-open">
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Khaitan-Style BCI Disclaimer Gate -->
+    <div id="bciModal" class="bci-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bciTitle">
+        <div class="bci-modal">
+            <div class="bci-modal-header">
+                <h2 id="bciTitle">Disclaimer</h2>
+                <div class="bci-modal-brand">
+                    <img src="monogram.jpeg" alt="Pravya's Monogram" onerror="this.style.display='none'">
+                    <img src="logo.jpeg" alt="Pravya's" onerror="this.style.display='none'">
+                </div>
+            </div>
+            <p>
+                The Bar Council of India does not permit advertisement or solicitation by advocates in any form or manner. By accessing this website, you acknowledge and confirm that you are seeking information relating to <strong>Pravya's</strong> of your own accord and that there has been no form of solicitation, advertisement, or inducement by <strong>Pravya's</strong> or its members.
+            </p>
+            <ul>
+                <li>The content of this website is for informational purposes only and should not be interpreted as soliciting or advertisement.</li>
+                <li>No material or information provided on this website should be construed as legal advice.</li>
+                <li>Any transmission, receipt, or use of this website does not constitute or create an advocate-client relationship.</li>
+            </ul>
+
+            <label class="bci-accept-check">
+                <input type="checkbox" id="acceptCheckbox">
+                <span>I accept the above.</span>
+            </label>
+            <div id="bciError" class="bci-error-msg">Please accept the above disclaimer to proceed.</div>
+
+            <div class="bci-modal-actions">
+                <button id="agreeBtn" class="btn btn-dark">Proceed to Website <span class="arrow">&rarr;</span></button>
+                <a href="https://www.google.com" class="btn btn-outline-dark">Exit</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="siteHeader">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <img src="monogram.jpeg" alt="Pravya's Monogram" class="brand-monogram" onerror="this.style.display='none'">
+                <span class="brand-divider"></span>
+                <img src="logo.jpeg" alt="Pravya's Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='block';">
+                <span id="brandFallback" class="brand-fallback">Pravya's</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#firm">The Firm</a></li>
+                <li><a href="#practice">Expertise</a></li>
+                <li><a href="#partners">People</a></li>
+                <li><a href="judgements.html">Judgement Updates</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Editorial Hero Showcase -->
+    <section class="hero" id="heroSection">
+        <div class="hero-orb hero-orb-gold"></div>
+        <div class="hero-orb hero-orb-crimson"></div>
+
+        <div class="hero-inner">
+            <div>
+                <div class="hero-eyebrow">
+                    <span class="hero-eyebrow-dot"></span>
+                    Pravya's • Ranchi, Jharkhand
+                </div>
+
+                <div class="hero-slides-wrap">
+                    <div class="hero-slide active" data-slide="0">
+                        <h1>Facilitating principled <em>legal solutions</em></h1>
+                        <p class="hero-desc">
+                            An independent litigation and legal advisory practice based in Ranchi, Jharkhand, representing individuals, businesses, institutions, and statutory authorities across constitutional, commercial, service, and criminal matters.
+                        </p>
+                    </div>
+
+                    <div class="hero-slide" data-slide="1">
+                        <h1>Focused <em>dispute resolution</em> &amp; arbitration</h1>
+                        <p class="hero-desc">
+                            Structured advocacy in domestic arbitration proceedings, commercial disputes, banking and insolvency litigation, and corporate contractual matters before courts and tribunals.
+                        </p>
+                    </div>
+
+                    <div class="hero-slide" data-slide="2">
+                        <h1>Public law, <em>service &amp; taxation</em> depth</h1>
+                        <p class="hero-desc">
+                            Combining institutional perspective from State representation, commercial tax advisory, and judicial research with meticulous writ and appellate pleadings.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#practice" class="btn btn-gold">Explore Practice Areas <span class="arrow">&rarr;</span></a>
+                    <a href="judgements.html" class="btn btn-outline-light">Judgement Updates</a>
+                </div>
+
+                <div class="hero-pillars">
+                    <button class="pillar-btn active" data-target="0"><span>01</span> Litigation &amp; Writs</button>
+                    <button class="pillar-btn" data-target="1"><span>02</span> Commercial &amp; Arbitration</button>
+                    <button class="pillar-btn" data-target="2"><span>03</span> Service &amp; Tax Advisory</button>
+                </div>
+            </div>
+
+            <!-- White-Themed Soft-Cornered Rectangular Crest Box -->
+            <div class="hero-crest-card">
+                <div class="crest-logo-box">
+                    <img src="monogram.jpeg" alt="Pravya's Monogram" class="hero-monogram" onerror="this.style.display='none'">
+                    <img src="logo.jpeg" alt="Pravya's Wordmark" class="hero-logo-inset" onerror="this.style.display='none'">
+                </div>
+
+                <div class="crest-subjects-grid">
+                    <div class="crest-subject-item">
+                        <div class="crest-subject-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <span class="crest-subject-label">Location</span>
+                        <span class="crest-subject-value">Ranchi, Jharkhand</span>
+                    </div>
+
+                    <div class="crest-subject-item">
+                        <div class="crest-subject-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8h14M5 8l-2 6h4l-2-6zm14 0l-2 6h4l-2-6zM8 21h8"/></svg>
+                        </div>
+                        <span class="crest-subject-label">Practice</span>
+                        <span class="crest-subject-value">Litigation &amp; Advisory</span>
+                    </div>
+
+                    <div class="crest-subject-item full-span">
+                        <div class="crest-subject-icon">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M12 3l9 5H3l9-5z"/></svg>
+                        </div>
+                        <span class="crest-subject-label">Chambers</span>
+                        <span class="crest-subject-value">Dhurwa and Morabadi, Ranchi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01 / The Firm -->
+    <section id="firm" class="band-white">
+        <div class="container">
+            <div class="editorial-header reveal">
+                <div>
+                    <span class="section-num">01 / Practice &amp; Heritage</span>
+                    <h2 class="section-title">Grounded in precision, research &amp; courtroom clarity</h2>
+                </div>
+                <p class="editorial-lead">
+                    Pravya's operates as an integrated litigation and advisory chamber in Ranchi, structured to address constitutional, statutory, commercial, and trial-to-appellate matters.
+                </p>
+            </div>
+
+            <div class="firm-boxes-grid">
+                <div class="editorial-card reveal">
+                    <div class="card-top-row">
+                        <div class="card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M5 8h14M5 8l-2 6h4l-2-6zm14 0l-2 6h4l-2-6zM8 21h8"/></svg>
+                        </div>
+                        <span class="card-index">01</span>
+                    </div>
+                    <h3>Multi-Disciplinary Chamber</h3>
+                    <p>
+                        Brings appellate, writ, civil, commercial, service, taxation, arbitration, and criminal litigation under one Ranchi-based chamber focused on thorough research and disciplined advocacy.
+                    </p>
+                </div>
+
+                <div class="editorial-card reveal">
+                    <div class="card-top-row">
+                        <div class="card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M12 3l9 5H3l9-5z"/></svg>
+                        </div>
+                        <span class="card-index">02</span>
+                    </div>
+                    <h3>Public Law &amp; Institutional Depth</h3>
+                    <p>
+                        Combines institutional insight gained from State panel representation, commercial tax advisory, and judicial research with representation for individuals, businesses, and statutory bodies.
+                    </p>
+                </div>
+
+                <div class="editorial-card reveal">
+                    <div class="card-top-row">
+                        <div class="card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+                        </div>
+                        <span class="card-index">03</span>
+                    </div>
+                    <h3>Statutory &amp; Commercial Focus</h3>
+                    <p>
+                        Handles constitutional challenges, Jharkhand service &amp; pension codes, domestic arbitration, income tax and EPF/labour disputes, as well as criminal appellate, bail, civil, and matrimonial matters.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 / Expertise -->
+    <section id="practice" class="band-stone">
+        <div class="container">
+            <div class="editorial-header reveal">
+                <div>
+                    <span class="section-num">02 / Expertise</span>
+                    <h2 class="section-title">Areas of Practice</h2>
+                </div>
+                <p class="editorial-lead">
+                    Our practice spans twelve core legal domains covering public law, regulatory and commercial litigation, dispute resolution, and appellate advocacy.
+                </p>
+            </div>
+
+            <div class="practice-filter-bar reveal">
+                <button class="filter-pill active" data-filter="all">All Practice Areas (12)</button>
+                <button class="filter-pill" data-filter="public">Constitutional &amp; Service</button>
+                <button class="filter-pill" data-filter="commercial">Commercial, Tax &amp; IBC</button>
+                <button class="filter-pill" data-filter="litigation">Criminal, Civil &amp; Family</button>
+            </div>
+
+            <div class="practice-grid">
+                <div class="editorial-card reveal" data-group="public">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg></div>
+                        <span class="card-index">01</span>
+                    </div>
+                    <h3>Constitutional &amp; Writ Law</h3>
+                    <p>Writ petitions under Articles 226 and 227 of the Constitution, intra-court Letters Patent Appeals (LPAs), and fundamental-rights litigation.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="public">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></div>
+                        <span class="card-index">02</span>
+                    </div>
+                    <h3>Administrative &amp; RTI Law</h3>
+                    <p>Judicial review of administrative action, institutional and education-law regulations, and proceedings under the Right to Information Act, 2005.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="public">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div>
+                        <span class="card-index">03</span>
+                    </div>
+                    <h3>Service &amp; Disciplinary Law</h3>
+                    <p>Departmental enquiries, disciplinary and appellate proceedings, recruitment and selection challenges, reservation, and regularization matters.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="public">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                        <span class="card-index">04</span>
+                    </div>
+                    <h3>Pension &amp; Pay-Scale Law</h3>
+                    <p>Disputes under Jharkhand Pension Rules and Jharkhand Service Code, ACP and pay-scale parity, seniority fixation, and retiral benefit claims.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="commercial">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7h8M8 12h8M8 17h5M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></div>
+                        <span class="card-index">05</span>
+                    </div>
+                    <h3>Arbitration Law</h3>
+                    <p>Proceedings under the Arbitration &amp; Conciliation Act, 1996—including Section 11 referrals, Statements of Claim &amp; Defence, and witness examination.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="commercial">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+                        <span class="card-index">06</span>
+                    </div>
+                    <h3>Commercial &amp; Corporate Law</h3>
+                    <p>Commercial suits, partnership and shareholder disputes, contract drafting and interpretation, and corporate statutory advisory.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="commercial">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19h16M4 15l4-4 4 3 6-7"/><path d="M15 7h3v3"/></svg></div>
+                        <span class="card-index">07</span>
+                    </div>
+                    <h3>Taxation Law</h3>
+                    <p>Commercial and indirect tax litigation, statutory interpretation, and writ challenges concerning special audits under the Income Tax Act, 1961.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="commercial">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10h20M4 10v8M9 10v8M15 10v8M20 10v8M2 18h20M12 2l10 5H2l10-5z"/></svg></div>
+                        <span class="card-index">08</span>
+                    </div>
+                    <h3>Banking &amp; Insolvency (IBC)</h3>
+                    <p>Matters under the Insolvency and Bankruptcy Code (IBC), SARFAESI Act recovery proceedings, and representation before Debt Recovery Tribunals.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="commercial">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                        <span class="card-index">09</span>
+                    </div>
+                    <h3>Labour &amp; EPF Litigation</h3>
+                    <p>EPF &amp; MP Act, 1952 assessments and pre-deposit waiver petitions before CGIT and the High Court, back wages, and contractor compliance disputes.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="litigation">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                        <span class="card-index">10</span>
+                    </div>
+                    <h3>Criminal Law, Bail &amp; Special Acts</h3>
+                    <p>Criminal appeals, BNSS sentence suspension, anticipatory/regular bail, and proceedings under POCSO, Juvenile Justice, NIA, and SC/ST Acts.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="litigation">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+                        <span class="card-index">11</span>
+                    </div>
+                    <h3>Civil, Land &amp; Review Law</h3>
+                    <p>Civil review petitions under Order 47 CPC, land acquisition and multi-decade title or tenancy disputes, local-body litigation, and partition suits.</p>
+                </div>
+
+                <div class="editorial-card reveal" data-group="litigation">
+                    <div class="card-top-row">
+                        <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                        <span class="card-index">12</span>
+                    </div>
+                    <h3>Family &amp; Matrimonial Law</h3>
+                    <p>Original matrimonial suits and First Appeals before Family Courts and the High Court under the Hindu Marriage Act, 1955, custody, and maintenance.</p>
+                </div>
+            </div>
+
+            <!-- Link to Dedicated Judgement Updates Webpage -->
+            <div class="updates-cta-bar reveal">
+                <div>
+                    <h4>Judgement Updates</h4>
+                    <p>Read periodic legal notes and summaries on recent rulings curated for informational reference.</p>
+                </div>
+                <a href="judgements.html" class="btn btn-dark">View Judgement Updates <span class="arrow">&rarr;</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 / People (Partners) -->
+    <section id="partners" class="band-white">
+        <div class="container">
+            <div class="editorial-header reveal">
+                <div>
+                    <span class="section-num">03 / People</span>
+                    <h2 class="section-title">Partners at Pravya's</h2>
+                </div>
+                <p class="editorial-lead">
+                    Led by advocates practicing across the High Court of Jharkhand, District &amp; Commercial Courts, and Statutory Tribunals.
+                </p>
+            </div>
+
+            <div class="partners-grid">
+                <!-- Partner 1: Mr. Prakhar Harit -->
+                <div class="partner-card reveal">
+                    <div class="partner-photo-wrap">
+                        <img src="prakhar-portrait.jpeg" alt="Mr. Prakhar Harit" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="partner-initials">PH</span>
+                    </div>
+                    <div class="partner-info">
+                        <h3>Mr. Prakhar Harit</h3>
+                        <span class="partner-role">Partner • Advocate</span>
+
+                        <div class="partner-subbox">
+                            <strong>Qualification:</strong> BBA-LL.B. (Hons.), Bennett University
+                        </div>
+                        <div class="partner-subbox">
+                            <strong>Focus:</strong> Constitutional &amp; Writ Litigation, Commercial &amp; Corporate Disputes, Arbitration, IBC, SARFAESI, Income Tax, EPF/Labour, Civil Review, Matrimonial Appeals, and Criminal Law.
+                        </div>
+                        <div class="partner-subbox">
+                            <strong>Contact:</strong> <a href="tel:+919773683869">+91-9773683869</a><br>
+                            <strong>Email:</strong> <a href="mailto:law.prakhar@gmail.com">law.prakhar@gmail.com</a>
+                        </div>
+
+                        <div class="partner-actions">
+                            <a href="#contact" class="btn btn-dark btn-sm query-target" data-recipient="prakhar">Direct Correspondence <span class="arrow">&rarr;</span></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Partner 2: Mrs. Divya -->
+                <div class="partner-card reveal">
+                    <div class="partner-photo-wrap">
+                        <img src="divya-portrait.jpg" alt="Mrs. Divya" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="partner-initials">D</span>
+                    </div>
+                    <div class="partner-info">
+                        <h3>Mrs. Divya</h3>
+                        <span class="partner-role">Partner • Advocate</span>
+
+                        <div class="partner-subbox">
+                            <strong>Qualification:</strong> LL.M. (Ranchi University); B.A., LL.B. (Hons.) (NUSRL, Ranchi)
+                        </div>
+                        <div class="partner-subbox">
+                            <strong>Focus:</strong> Service &amp; Administrative Law (Disciplinary Proceedings, Pension Rules &amp; Recruitment), Commercial Taxation, Constitutional Writs, Criminal Jurisprudence, Labour Law, and Matrimonial Matters.
+                        </div>
+                        <div class="partner-subbox">
+                            <strong>Contact:</strong> <a href="tel:+919142082489">+91-9142082489</a> / <a href="tel:+917739549214">+91-7739549214</a><br>
+                            <strong>Email:</strong> <a href="mailto:divyajha0408@gmail.com">divyajha0408@gmail.com</a>
+                        </div>
+
+                        <div class="partner-actions">
+                            <a href="#contact" class="btn btn-dark btn-sm query-target" data-recipient="divya">Direct Correspondence <span class="arrow">&rarr;</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 / Office Contact, Query Box & Google Maps (Firm Details Only) -->
+    <section id="contact" class="band-stone">
+        <div class="container">
+            <div class="editorial-header reveal">
+                <div>
+                    <span class="section-num">04 / Offices &amp; Correspondence</span>
+                    <h2 class="section-title">Contact Pravya's</h2>
+                </div>
+                <p class="editorial-lead">
+                    Chambers at Dhurwa, Morabadi, and inside the High Court of Jharkhand at Ranchi.
+                </p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-boxes-grid">
+                    <div class="contact-box gold-top reveal">
+                        <div>
+                            <h4>Dhurwa Chamber — Pravya's</h4>
+                            <p>
+                                Bungalow No. 4, Sai City, Dhurwa,<br>
+                                Ranchi, Jharkhand — 834004
+                            </p>
+                        </div>
+                        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sai+City+Dhurwa+Ranchi+Jharkhand+834004" target="_blank" rel="noopener noreferrer">
+                            Open in Google Maps &rarr;
+                        </a>
+                    </div>
+
+                    <div class="contact-box gold-top reveal">
+                        <div>
+                            <h4>Morabadi Chamber — Pravya's</h4>
+                            <p>
+                                501, A-Block, Shri Ram Krishna Enclave,<br>
+                                Green Park Area, Near Manya Palace,<br>
+                                Morabadi, Ranchi, Jharkhand — 834008
+                            </p>
+                        </div>
+                        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Manya+Palace+Green+Park+Area+Morabadi+Ranchi+834008" target="_blank" rel="noopener noreferrer">
+                            Open in Google Maps &rarr;
+                        </a>
+                    </div>
+
+                    <div class="contact-box crimson-top reveal">
+                        <div>
+                            <h4>High Court Location — Pravya's</h4>
+                            <p>
+                                <strong>Table 1, Row D, Hall 3</strong><br>
+                                High Court of Jharkhand,<br>
+                                Dhurwa, Ranchi, Jharkhand
+                            </p>
+                        </div>
+                        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=High+Court+of+Jharkhand+Dhurwa+Ranchi" target="_blank" rel="noopener noreferrer">
+                            High Court on Maps &rarr;
+                        </a>
+                    </div>
+
+                    <div class="contact-box reveal">
+                        <div>
+                            <h4>Firm Office Contact</h4>
+                            <p>
+                                Tel: <a href="tel:+919773683869">+91-9773683869</a><br>
+                                Tel: <a href="tel:+919142082489">+91-9142082489</a><br>
+                                Tel: <a href="tel:+917739549214">+91-7739549214</a><br>
+                                Email: <a href="mailto:law.prakhar@gmail.com">law.prakhar@gmail.com</a><br>
+                                Email: <a href="mailto:divyajha0408@gmail.com">divyajha0408@gmail.com</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-box full-span reveal">
+                        <h4>Chamber Hours</h4>
+                        <p>Monday to Saturday: 10:00 AM – 6:30 PM &nbsp;|&nbsp; Closed on Sundays</p>
+                    </div>
+                </div>
+
+                <!-- Query Box Wired to Web3Forms Free Email Service -->
+                <div class="contact-form reveal" id="queryBoxCard">
+                    <div class="contact-form-head">
+                        <div>
+                            <h3>Query Box</h3>
+                            <p class="contact-form-sub">Send correspondence directly to Pravya's.</p>
+                        </div>
+                        <img src="monogram.jpeg" alt="Pravya's" onerror="this.style.display='none'">
+                    </div>
+
+                    <div class="desk-banner" id="deskBanner">
+                        <span class="desk-dot"></span>
+                        <span>Active Desk: <strong id="deskBannerLabel">Pravya's General Chamber Desk</strong></span>
+                    </div>
+
+                    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" id="web3AccessKey" value="">
+                        <input type="hidden" name="from_name" value="Pravya's Website Query Box">
+                        <input type="hidden" name="subject" id="emailSubject" value="New Website Query — Pravya's">
+                        <input type="checkbox" name="botcheck" class="honeypot-field" tabindex="-1" autocomplete="off">
+
+                        <div class="form-group">
+                            <label for="recipient">Query Category / Desk</label>
+                            <select id="recipient" name="Desk">
+                                <option value="firm">Pravya's — General Chamber Desk</option>
+                                <option value="prakhar">Pravya's — Litigation &amp; Arbitration Desk</option>
+                                <option value="divya">Pravya's — Service, Tax &amp; Writ Desk</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Query / Correspondence</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Briefly state the nature of your query. Please refrain from sharing confidential case documents here."></textarea>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn btn-dark">Send Query <span class="arrow">&rarr;</span></button>
+                        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
+                        <p class="form-note">
+                            Note: Submitting a query through this form does not create an advocate-client relationship.
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Interactive Google Maps Locations -->
+            <div class="maps-section-wrap">
+                <h3 class="maps-title reveal">Chamber Locations on Google Maps</h3>
+                <div class="maps-grid">
+                    <div class="map-card reveal">
+                        <div class="map-card-header">
+                            <h4>Dhurwa Chamber (834004)</h4>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Sai+City+Dhurwa+Ranchi+Jharkhand+834004" target="_blank" rel="noopener noreferrer">Get Directions</a>
+                        </div>
+                        <iframe
+                            class="map-frame"
+                            title="Pravya's Dhurwa Chamber Map"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://maps.google.com/maps?q=Sai+City,+Dhurwa,+Ranchi,+Jharkhand+834004&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                        </iframe>
+                    </div>
+
+                    <div class="map-card reveal">
+                        <div class="map-card-header">
+                            <h4>Morabadi Chamber (834008)</h4>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Manya+Palace+Green+Park+Area+Morabadi+Ranchi+834008" target="_blank" rel="noopener noreferrer">Get Directions</a>
+                        </div>
+                        <iframe
+                            class="map-frame"
+                            title="Pravya's Morabadi Chamber Map"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://maps.google.com/maps?q=Manya+Palace,+Green+Park+Area,+Morabadi,+Ranchi,+Jharkhand+834008&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Khaitan-Style Dark Editorial Footer -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-crest-badge">
+                <img src="monogram.jpeg" alt="Pravya's Monogram" onerror="this.style.display='none'">
+                <img src="logo.jpeg" alt="Pravya's Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="footer-locations">
+                <span>Dhurwa, Ranchi</span>
+                <span>•</span>
+                <span>Morabadi, Ranchi</span>
+                <span>•</span>
+                <span>High Court of Jharkhand (Table 1, Row D, Hall 3)</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>
+                &copy; <span id="year"></span> Pravya's. All rights reserved. Informational website pursuant to Bar Council of India Rule 36.
+            </div>
+            <div>
+                <a href="judgements.html">Judgement Updates</a>
+                <a href="admin/">CMS Login</a>
+                <a id="reopenDisclaimer">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Scroll Progress Bar & Sticky Header Shadow
+        const scrollProgress = document.getElementById('scrollProgress');
+        const siteHeader = document.getElementById('siteHeader');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgress.style.width = pct + '%';
+            siteHeader.classList.toggle('scrolled', scrollTop > 20);
+        });
+
+        // Staggered Scroll-Reveal Observer
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, idx) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('is-visible');
+                    }, Math.min(idx * 55, 250));
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        // Safe sessionStorage helpers (prevents button lockups on strict/local browsers)
+        function isBciAccepted() {
+            try { return sessionStorage.getItem('bciAccepted') === 'true'; }
+            catch (e) { return false; }
+        }
+        function markBciAccepted() {
+            try { sessionStorage.setItem('bciAccepted', 'true'); }
+            catch (e) {}
+        }
+
+        // Khaitan-Style BCI Disclaimer Gate
+        const bciModal = document.getElementById('bciModal');
+        const acceptCheckbox = document.getElementById('acceptCheckbox');
+        const agreeBtn = document.getElementById('agreeBtn');
+        const bciError = document.getElementById('bciError');
+        const reopenDisclaimer = document.getElementById('reopenDisclaimer');
+
+        if (isBciAccepted()) {
+            bciModal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        } else {
+            bciModal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        }
+
+        agreeBtn.addEventListener('click', () => {
+            if (!acceptCheckbox.checked) {
+                bciError.style.display = 'block';
+                return;
+            }
+            bciError.style.display = 'none';
+            bciModal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+            markBciAccepted();
+        });
+
+        acceptCheckbox.addEventListener('change', () => {
+            if (acceptCheckbox.checked) bciError.style.display = 'none';
+        });
+
+        reopenDisclaimer.addEventListener('click', () => {
+            bciModal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        });
+
+        // Mobile Navigation
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        // Hero Pillar Auto-Cycling & Smooth Slide Transitions
+        const heroSection = document.getElementById('heroSection');
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const pillarBtns = document.querySelectorAll('.pillar-btn');
+        let currentSlide = 0;
+        let slideTimer;
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            pillarBtns.forEach(b => b.classList.remove('active'));
+            heroSlides.forEach(s => s.classList.remove('active'));
+
+            const activeBtn = pillarBtns[idx];
+            const activeSlide = document.querySelector('.hero-slide[data-slide="' + idx + '"]');
+            void activeBtn.offsetWidth;
+            activeBtn.classList.add('active');
+            activeSlide.classList.add('active');
+        }
+
+        function startSlideCycle() {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(() => {
+                goToSlide((currentSlide + 1) % heroSlides.length);
+            }, 5500);
+        }
+
+        pillarBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                goToSlide(Number(btn.dataset.target));
+                startSlideCycle();
+            });
+        });
+
+        heroSection.addEventListener('mouseenter', () => clearInterval(slideTimer));
+        heroSection.addEventListener('mouseleave', startSlideCycle);
+        startSlideCycle();
+
+        // Areas of Practice Domain Filter
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const practiceCards = document.querySelectorAll('.practice-grid .editorial-card');
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                const group = pill.dataset.filter;
+                practiceCards.forEach(card => {
+                    if (group === 'all' || card.dataset.group === group) {
+                        card.classList.remove('hidden');
+                        card.classList.add('is-visible');
+                        card.style.animation = 'none';
+                        void card.offsetWidth;
+                        card.style.animation = '';
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Web3Forms Email Configuration (Existing Keys Preserved)
+        const WEB3FORMS_KEYS = {
+            firm: '1afac608-9931-48fb-bde8-fcfbda5e4c7e',
+            prakhar: '93e1366e-e0a5-455a-96ae-816b184ff85b',
+            divya: '998eaa0b-b83c-46e9-99bc-e8aff11ee1cd'
+        };
+
+        const DESK_META = {
+            firm: { label: "Pravya's General Chamber Desk", email: 'law.prakhar@gmail.com' },
+            prakhar: { label: "Pravya's — Litigation & Arbitration Desk", email: 'law.prakhar@gmail.com' },
+            divya: { label: "Pravya's — Service, Tax & Writ Desk", email: 'divyajha0408@gmail.com' }
+        };
+
+        const recipientSelect = document.getElementById('recipient');
+        const emailSubject = document.getElementById('emailSubject');
+        const accessKeyInput = document.getElementById('web3AccessKey');
+        const deskBanner = document.getElementById('deskBanner');
+        const deskBannerLabel = document.getElementById('deskBannerLabel');
+        const queryBoxCard = document.getElementById('queryBoxCard');
+
+        function syncDeskSettings(animate = false) {
+            const key = recipientSelect.value;
+            const label = DESK_META[key].label;
+            emailSubject.value = "New Website Query — " + label;
+            accessKeyInput.value = WEB3FORMS_KEYS[key] || '';
+
+            if (animate) {
+                deskBanner.classList.add('switching');
+                queryBoxCard.classList.remove('pulse-highlight');
+                void queryBoxCard.offsetWidth;
+                queryBoxCard.classList.add('pulse-highlight');
+                setTimeout(() => {
+                    deskBannerLabel.textContent = label;
+                    deskBanner.classList.remove('switching');
+                }, 180);
+            } else {
+                deskBannerLabel.textContent = label;
+            }
+        }
+
+        syncDeskSettings(false);
+        recipientSelect.addEventListener('change', () => syncDeskSettings(true));
+
+        document.querySelectorAll('.query-target').forEach(link => {
+            link.addEventListener('click', () => {
+                recipientSelect.value = link.dataset.recipient;
+                setTimeout(() => syncDeskSettings(true), 350);
+            });
+        });
+
+        // Web3Forms Async Submission
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formStatus.className = 'form-status';
+            formStatus.textContent = '';
+
+            const selected = recipientSelect.value;
+            const meta = DESK_META[selected];
+            const activeKey = WEB3FORMS_KEYS[selected];
+
+            if (!activeKey || activeKey.startsWith('YOUR_')) {
+                formStatus.className = 'form-status error';
+                formStatus.innerHTML = 'Email forwarding key for <strong>' + meta.label + '</strong> is not configured yet. Please add your Web3Forms key in <code>index.html</code>, or email directly at <a href="mailto:' + meta.email + '" style="color:inherit;text-decoration:underline;">' + meta.email + '</a>.';
+                return;
+            }
+
+            accessKeyInput.value = activeKey;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            try {
+                const formData = new FormData(contactForm);
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    formStatus.className = 'form-status success';
+                    formStatus.textContent = "Thank you. Your query has been sent to Pravya's.";
+                    contactForm.reset();
+                    recipientSelect.value = selected;
+                    syncDeskSettings(false);
+                } else {
+                    formStatus.className = 'form-status error';
+                    formStatus.textContent = result.message || 'Unable to send query right now. Please contact ' + meta.email + ' directly.';
+                }
+            } catch (err) {
+                formStatus.className = 'form-status error';
+                formStatus.textContent = 'Network error while sending query. Please try again or email ' + meta.email + ' directly.';
+            } finally {
+submitBtn.disabled = false;
+submitBtn.innerHTML = 'Send Query <span class="arrow">&rarr;</span>';
+}
+});
+</script>
+</body>
+</html>
+
+

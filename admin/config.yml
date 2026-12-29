@@ -1,0 +1,40 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME
+  branch: main
+
+media_folder: uploads
+public_folder: uploads
+
+collections:
+  - name: judgement_updates
+    label: Judgement Updates
+    files:
+      - name: updates_list
+        label: All Judgement Updates
+        file: data/judgements.json
+        fields:
+          - name: updates
+            label: Judgement Updates
+            widget: list
+            summary: "{{fields.title}} ({{fields.date}})"
+            fields:
+              - { label: "Case Title", name: "title", widget: "string" }
+              - { label: "Citation / Case No.", name: "citation", widget: "string" }
+              - { label: "Court / Forum", name: "court", widget: "string", default: "High Court of Jharkhand, Ranchi" }
+              - { label: "Decision Date", name: "date", widget: "string", hint: "e.g., 29 Dec 2026" }
+              - { label: "Year", name: "year", widget: "string", default: "2026" }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options:
+                  - "Constitutional & Writ"
+                  - "Service & Pension"
+                  - "Arbitration & Commercial"
+                  - "Taxation & EPF"
+                  - "Criminal Law"
+                  - "Civil & Family"
+              - { label: "Bench / Coram", name: "bench", widget: "string", required: false }
+              - { label: "Legal Issue Involved", name: "issue", widget: "text" }
+              - { label: "Held / Key Takeaway", name: "held", widget: "text" }
+              - { label: "Order / PDF URL (Optional)", name: "link", widget: "string", required: false }

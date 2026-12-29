@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judgement Updates | Pravya's — Ranchi, Jharkhand</title>
+    <meta name="description" content="Informational updates and legal notes on judicial rulings curated by Pravya's, Ranchi, Jharkhand.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white:#FFFFFF; --stone-bg:#F6F3EC; --ivory-tint:#FCF9F3;
+            --ink-deep:#071324; --ink-navy:#122A4E; --ink-sapphire:#1C437A;
+            --ink-slate:#4A5568; --gold:#B6822E; --gold-bright:#D8A852;
+            --gold-soft:#F9EFE0; --crimson:#9E3430; --hairline:#E2DACB;
+            --shadow-sm:0 8px 24px rgba(7,19,36,0.06); --shadow-lg:0 22px 48px rgba(7,19,36,0.13);
+            --font-serif:'Cormorant Garamond',Georgia,serif;
+            --font-sans:'Plus Jakarta Sans',-apple-system,sans-serif;
+            --ease:cubic-bezier(0.22,1,0.36,1);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:var(--font-sans); background:var(--stone-bg); color:var(--ink-deep); line-height:1.7; font-size:15.5px; overflow-x:hidden; }
+        body.modal-open { overflow:hidden; }
+        .scroll-progress { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--ink-sapphire),var(--gold-bright),var(--crimson)); z-index:9998; }
+
+        .bci-modal-overlay { position:fixed; inset:0; background:rgba(7,19,36,0.92); backdrop-filter:blur(10px); z-index:9999; display:flex; align-items:center; justify-content:center; padding:1.5rem; transition:opacity 0.35s ease, visibility 0.35s ease; }
+        .bci-modal-overlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+        .bci-modal { background:linear-gradient(180deg,var(--white),var(--ivory-tint)); max-width:700px; width:100%; padding:2.4rem; border-radius:10px; border-top:5px solid var(--gold); box-shadow:0 32px 80px rgba(0,0,0,0.5); max-height:92vh; overflow-y:auto; }
+        .bci-modal-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.2rem; padding-bottom:1rem; border-bottom:1px solid var(--hairline); }
+        .bci-modal-brand { display:flex; align-items:center; gap:0.75rem; }
+        .bci-modal-brand img { height:38px; width:auto; mix-blend-mode:multiply; }
+        .bci-modal h2 { font-family:var(--font-serif); font-size:2rem; font-weight:700; }
+        .bci-modal p, .bci-modal ul { font-size:0.9rem; color:var(--ink-slate); margin-bottom:1rem; }
+        .bci-modal ul { padding-left:1.2rem; }
+        .bci-modal li { margin-bottom:0.45rem; }
+        .bci-accept-check { display:flex; align-items:center; gap:0.65rem; padding:0.9rem 1rem; background:var(--stone-bg); border:1px solid var(--hairline); border-radius:6px; margin:1.2rem 0 1.4rem; font-size:0.88rem; font-weight:600; cursor:pointer; }
+        .bci-accept-check input { width:17px; height:17px; accent-color:var(--gold); }
+        .bci-error-msg { display:none; color:#B91C1C; font-size:0.83rem; margin-bottom:1rem; font-weight:500; }
+        .bci-modal-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+        .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.82rem 1.65rem; font-family:var(--font-sans); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; border-radius:4px; cursor:pointer; text-decoration:none; border:1px solid transparent; transition:all 0.3s var(--ease); }
+        .btn-dark { background:linear-gradient(135deg,var(--ink-deep),var(--ink-sapphire)); color:var(--white); }
+        .btn-dark:hover { background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:var(--ink-deep); }
+        .btn-outline-dark { background:transparent; color:var(--ink-deep); border-color:var(--hairline); }
+        .btn-outline-dark:hover { border-color:var(--ink-deep); background:var(--stone-bg); }
+
+        header { background:rgba(255,255,255,0.95); backdrop-filter:blur(14px); border-bottom:1px solid var(--hairline); position:sticky; top:0; z-index:100; }
+        header.scrolled { box-shadow:0 8px 28px rgba(7,19,36,0.08); }
+        .nav-container { max-width:1280px; margin:0 auto; padding:0.7rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+        .brand { display:inline-flex; align-items:center; gap:0.7rem; text-decoration:none; background:linear-gradient(180deg,var(--white),var(--ivory-tint)); border:1px solid var(--hairline); border-radius:8px; padding:0.42rem 0.95rem 0.38rem; position:relative; overflow:hidden; }
+        .brand::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--ink-sapphire),var(--gold-bright),var(--crimson)); }
+        .brand-monogram { height:36px; width:auto; mix-blend-mode:multiply; }
+        .brand-divider { width:1px; height:24px; background:var(--hairline); }
+        .brand-logo { height:42px; width:auto; display:block; mix-blend-mode:multiply; }
+        .brand-fallback { display:none; font-family:var(--font-serif); font-size:1.85rem; font-weight:700; color:var(--ink-deep); }
+        .nav-links { display:flex; gap:1.9rem; list-style:none; }
+        .nav-links a { text-decoration:none; color:var(--ink-deep); font-size:0.77rem; font-weight:600; text-transform:uppercase; letter-spacing:0.11em; position:relative; padding:0.3rem 0; }
+        .nav-links a::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:linear-gradient(90deg,var(--gold),var(--crimson)); transition:width 0.3s var(--ease); }
+        .nav-links a:hover, .nav-links a.active-page { color:var(--gold); }
+        .nav-links a:hover::after, .nav-links a.active-page::after { width:100%; }
+        .menu-toggle { display:none; background:none; border:none; font-size:1.6rem; cursor:pointer; color:var(--ink-deep); }
+
+        .page-hero { background:radial-gradient(circle at 82% 20%,rgba(216,168,82,0.22),transparent 46%), linear-gradient(125deg,#06101E 0%,#0E2343 58%,#173A6E 100%); color:var(--white); padding:4rem 2rem; border-bottom:4px solid var(--gold); position:relative; overflow:hidden; }
+        .page-hero::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(216,168,82,0.05) 1px,transparent 1px), linear-gradient(90deg,rgba(216,168,82,0.05) 1px,transparent 1px); background-size:56px 56px; pointer-events:none; }
+        .page-hero-inner { max-width:1280px; margin:0 auto; position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:2rem; }
+        .hero-eyebrow { display:inline-flex; align-items:center; padding:0.35rem 0.95rem; border-radius:999px; background:rgba(216,168,82,0.15); border:1px solid rgba(216,168,82,0.42); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.2em; color:var(--gold-bright); font-weight:700; margin-bottom:1rem; }
+        .page-hero h1 { font-family:var(--font-serif); font-size:clamp(2.35rem,4.5vw,3.6rem); font-weight:600; line-height:1.08; margin-bottom:0.85rem; }
+        .page-hero h1 em { color:var(--gold-bright); font-style:italic; font-weight:500; }
+        .page-hero p { font-size:0.98rem; color:#D5E0EE; max-width:650px; }
+        .back-home-link { color:var(--gold-bright); text-decoration:none; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.12em; font-weight:700; border:1px solid rgba(216,168,82,0.45); padding:0.65rem 1.25rem; border-radius:4px; }
+        .back-home-link:hover { background:var(--gold-bright); color:var(--ink-deep); }
+
+        .updates-section { padding:4rem 2rem 5.5rem; }
+        .container { max-width:1280px; margin:0 auto; }
+        .controls-panel { background:var(--white); border:1px solid var(--hairline); border-top:4px solid var(--gold); border-radius:10px; padding:1.5rem; box-shadow:var(--shadow-sm); margin-bottom:2.25rem; }
+        .controls-top { display:grid; grid-template-columns:1.4fr 0.6fr auto; gap:1rem; align-items:center; margin-bottom:1.15rem; }
+        .search-input, .year-select { width:100%; padding:0.75rem 1rem; border:1px solid var(--hairline); border-radius:6px; background:var(--ivory-tint); font-family:var(--font-sans); font-size:0.92rem; color:var(--ink-deep); }
+        .count-badge { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-navy); background:var(--gold-soft); border:1px solid rgba(182,130,46,0.35); padding:0.65rem 1rem; border-radius:6px; white-space:nowrap; }
+        .filter-pills { display:flex; gap:0.65rem; flex-wrap:wrap; }
+        .filter-pill { background:var(--ivory-tint); border:1px solid var(--hairline); border-radius:999px; padding:0.48rem 1.1rem; font-family:var(--font-sans); font-size:0.74rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-deep); cursor:pointer; }
+        .filter-pill.active, .filter-pill:hover { background:linear-gradient(135deg,var(--ink-deep),var(--ink-sapphire)); color:var(--gold-bright); border-color:var(--ink-sapphire); }
+
+        .updates-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:1.65rem; }
+        .judgment-card { background:var(--white); border:1px solid var(--hairline); border-radius:10px; padding:2rem; box-shadow:var(--shadow-sm); position:relative; overflow:hidden; transition:transform 0.3s var(--ease), box-shadow 0.3s ease; }
+        .judgment-card::before { content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--ink-sapphire),var(--gold-bright),var(--crimson)); }
+        .judgment-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:var(--gold); }
+        .j-meta-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem; }
+        .j-category { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--crimson); background:var(--gold-soft); border:1px solid rgba(182,130,46,0.35); padding:0.22rem 0.7rem; border-radius:999px; }
+        .j-date { font-size:0.8rem; font-weight:600; color:var(--gold); }
+        .judgment-card h3 { font-family:var(--font-serif); font-size:1.65rem; line-height:1.18; margin-bottom:0.4rem; }
+        .j-citation-line { font-size:0.83rem; font-weight:600; color:var(--ink-sapphire); margin-bottom:0.9rem; }
+        .j-court-sub { color:var(--ink-slate); font-weight:400; }
+        .j-issue { font-size:0.92rem; color:var(--ink-slate); margin-bottom:0.9rem; }
+        .j-details { max-height:0; overflow:hidden; opacity:0; transition:max-height 0.4s var(--ease), opacity 0.3s ease; }
+        .j-details.open { max-height:600px; opacity:1; margin-top:0.85rem; padding-top:0.95rem; border-top:1px dashed var(--hairline); }
+        .j-details p { font-size:0.9rem; color:var(--ink-slate); margin-bottom:0.65rem; }
+        .j-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-top:0.5rem; }
+        .j-toggle { background:none; border:none; color:var(--ink-sapphire); font-family:var(--font-sans); font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; cursor:pointer; }
+        .j-ext-link { font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); text-decoration:none; }
+        .empty-state { display:none; text-align:center; padding:3.5rem 1.5rem; background:var(--white); border:1px solid var(--hairline); border-radius:10px; color:var(--ink-slate); }
+        .informational-note { margin-top:2.5rem; padding:1.25rem 1.5rem; background:var(--white); border:1px solid var(--hairline); border-left:4px solid var(--ink-sapphire); border-radius:8px; font-size:0.85rem; color:var(--ink-slate); }
+
+        footer { background:linear-gradient(135deg,#050E1B,#0D203C); color:#CBD5E1; padding:3.5rem 2rem 2.25rem; border-top:4px solid var(--gold); font-size:0.85rem; }
+        .footer-top { max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,0.12); }
+        .footer-crest-badge { background:var(--ivory-tint); padding:0.5rem 0.85rem; border-radius:8px; border:1px solid var(--gold); display:inline-flex; align-items:center; gap:0.65rem; }
+        .footer-crest-badge img { height:34px; width:auto; mix-blend-mode:multiply; }
+        .footer-locations { display:flex; gap:1.5rem; flex-wrap:wrap; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--gold-bright); font-weight:600; }
+        .footer-bottom { max-width:1280px; margin:1.5rem auto 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; color:#94A3B8; font-size:0.8rem; }
+        .footer-bottom a { color:var(--gold-bright); text-decoration:underline; cursor:pointer; margin-left:1.25rem; }
+
+        @media (max-width:900px) { .controls-top, .updates-grid { grid-template-columns:1fr; } }
+        @media (max-width:768px) {
+            .nav-container { padding:0.65rem 1.25rem; }
+            .brand-monogram, .brand-divider { display:none; }
+            .nav-links { display:none; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--white); padding:1.5rem; border-bottom:2px solid var(--gold); gap:1rem; }
+            .nav-links.active { display:flex; }
+            .menu-toggle { display:block; }
+            .updates-section { padding:2.75rem 1.25rem 4rem; }
+        }
+    </style>
+</head>
+<body class="modal-open">
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <div id="bciModal" class="bci-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bciTitle">
+        <div class="bci-modal">
+            <div class="bci-modal-header">
+                <h2 id="bciTitle">Disclaimer</h2>
+                <div class="bci-modal-brand">
+                    <img src="monogram.jpeg" alt="Pravya's Monogram" onerror="this.style.display='none'">
+                    <img src="logo.jpeg" alt="Pravya's" onerror="this.style.display='none'">
+                </div>
+            </div>
+            <p>The Bar Council of India does not permit advertisement or solicitation by advocates in any form or manner. By accessing this website, you acknowledge that you are seeking information relating to <strong>Pravya's</strong> of your own accord.</p>
+            <ul>
+                <li>Judgement summaries provided here are strictly for informational and academic awareness only.</li>
+                <li>No material or information provided on this website should be construed as legal advice.</li>
+                <li>Transmission, receipt, or use of this website does not create an advocate-client relationship.</li>
+            </ul>
+            <label class="bci-accept-check"><input type="checkbox" id="acceptCheckbox"><span>I accept the above.</span></label>
+            <div id="bciError" class="bci-error-msg">Please accept the above disclaimer to proceed.</div>
+            <div class="bci-modal-actions">
+                <button id="agreeBtn" class="btn btn-dark">Proceed to Website &rarr;</button>
+                <a href="https://www.google.com" class="btn btn-outline-dark">Exit</a>
+            </div>
+        </div>
+    </div>
+
+    <header id="siteHeader">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="monogram.jpeg" alt="Pravya's Monogram" class="brand-monogram" onerror="this.style.display='none'">
+                <span class="brand-divider"></span>
+                <img src="logo.jpeg" alt="Pravya's Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='block';">
+                <span id="brandFallback" class="brand-fallback">Pravya's</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#firm">The Firm</a></li>
+                <li><a href="index.html#practice">Expertise</a></li>
+                <li><a href="index.html#partners">People</a></li>
+                <li><a href="judgements.html" class="active-page">Judgement Updates</a></li>
+                <li><a href="index.html#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div>
+                <div class="hero-eyebrow">Legal Digest • Pravya's</div>
+                <h1><em>Judgement Updates</em></h1>
+                <p>Periodic notes on notable judicial rulings and points of law, curated solely for academic and informational reference.</p>
+            </div>
+            <a href="index.html" class="back-home-link">&larr; Back to Home</a>
+        </div>
+    </section>
+
+    <main class="updates-section">
+        <div class="container">
+            <div class="controls-panel">
+                <div class="controls-top">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by case title, court, statute, citation, or legal point...">
+                    <select id="yearFilter" class="year-select"><option value="all">All Years</option></select>
+                    <div class="count-badge" id="countBadge">Loading...</div>
+                </div>
+                <div class="filter-pills">
+                    <button class="filter-pill active" data-category="all">All Domains</button>
+                    <button class="filter-pill" data-category="Constitutional & Writ">Constitutional &amp; Writ</button>
+                    <button class="filter-pill" data-category="Service & Pension">Service &amp; Pension</button>
+                    <button class="filter-pill" data-category="Arbitration & Commercial">Arbitration &amp; Commercial</button>
+                    <button class="filter-pill" data-category="Taxation & EPF">Taxation &amp; EPF</button>
+                    <button class="filter-pill" data-category="Criminal Law">Criminal Law</button>
+                    <button class="filter-pill" data-category="Civil & Family">Civil &amp; Family</button>
+                </div>
+            </div>
+
+            <div class="updates-grid" id="updatesGrid"></div>
+            <div class="empty-state" id="emptyState">No judgement updates match your current search or filter.</div>
+
+            <div class="informational-note">
+                <strong>Editorial Note:</strong> The summaries published on this page reflect judicial pronouncements in the public domain and are intended solely for legal awareness and academic study. They do not constitute legal advice or solicitation under Rule 36 of the Bar Council of India Rules.
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-crest-badge">
+                <img src="monogram.jpeg" alt="Pravya's Monogram" onerror="this.style.display='none'">
+                <img src="logo.jpeg" alt="Pravya's Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="footer-locations">
+                <span>Dhurwa, Ranchi</span><span>•</span><span>Morabadi, Ranchi</span><span>•</span><span>High Court of Jharkhand (Table 1, Row D, Hall 3)</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; <span id="year"></span> Pravya's. All rights reserved. Informational website pursuant to Bar Council of India Rule 36.</div>
+            <div>
+                <a href="index.html">Home</a>
+                <a href="admin/">CMS Login</a>
+                <a id="reopenDisclaimer">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function isBciAccepted() {
+            try { return sessionStorage.getItem('bciAccepted') === 'true'; }
+            catch (e) { return false; }
+        }
+        function markBciAccepted() {
+            try { sessionStorage.setItem('bciAccepted', 'true'); }
+            catch (e) {}
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const scrollProgress = document.getElementById('scrollProgress');
+        const siteHeader = document.getElementById('siteHeader');
+        window.addEventListener('scroll', () => {
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = (docH > 0 ? (window.scrollY / docH) * 100 : 0) + '%';
+            siteHeader.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // Fixed BCI Modal Logic
+        const bciModal = document.getElementById('bciModal');
+        const acceptCheckbox = document.getElementById('acceptCheckbox');
+        const agreeBtn = document.getElementById('agreeBtn');
+        const bciError = document.getElementById('bciError');
+
+        if (isBciAccepted()) {
+            bciModal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        } else {
+            bciModal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        }
+
+        agreeBtn.addEventListener('click', () => {
+            if (!acceptCheckbox.checked) {
+                bciError.style.display = 'block';
+                return;
+            }
+            bciError.style.display = 'none';
+            bciModal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+            markBciAccepted();
+        });
+
+        acceptCheckbox.addEventListener('change', () => {
+            if (acceptCheckbox.checked) bciError.style.display = 'none';
+        });
+
+        document.getElementById('reopenDisclaimer').addEventListener('click', () => {
+            bciModal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        });
+
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        const FALLBACK_UPDATES = [{
+            title: "[Sample Update] Scope of Judicial Review in Administrative Action",
+            citation: "W.P.(C) No. XXXX of 2026",
+            court: "High Court of Jharkhand, Ranchi",
+            date: "29 Dec 2026",
+            year: "2026",
+            category: "Constitutional & Writ",
+            bench: "Division Bench",
+            issue: "Replace this sample entry via your CMS Login (admin/) once hosted.",
+            held: "Summarize the Court's holding, statutory provisions interpreted, and final directions in neutral, informational language.",
+            link: ""
+        }];
+
+        let judgmentUpdates = [];
+        let activeCategory = 'all';
+        const updatesGrid = document.getElementById('updatesGrid');
+        const emptyState = document.getElementById('emptyState');
+        const countBadge = document.getElementById('countBadge');
+        const searchInput = document.getElementById('searchInput');
+        const yearFilter = document.getElementById('yearFilter');
+
+        const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+        function populateYears() {
+            yearFilter.innerHTML = '<option value="all">All Years</option>';
+            [...new Set(judgmentUpdates.map(j => j.year).filter(Boolean))].sort((a,b) => b.localeCompare(a)).forEach(yr => {
+                const o = document.createElement('option');
+                o.value = yr;
+                o.textContent = yr;
+                yearFilter.appendChild(o);
+            });
+        }
+
+        function renderUpdates() {
+            const q = searchInput.value.trim().toLowerCase();
+            const yr = yearFilter.value;
+            const filtered = judgmentUpdates.filter(item => {
+                const mCat = activeCategory === 'all' || item.category === activeCategory;
+                const mYr = yr === 'all' || item.year === yr;
+                const txt = ((item.title||'')+' '+(item.citation||'')+' '+(item.court||'')+' '+(item.category||'')+' '+(item.issue||'')+' '+(item.held||'')).toLowerCase();
+                return mCat && mYr && (!q || txt.includes(q));
+            });
+            countBadge.textContent = filtered.length + (filtered.length === 1 ? ' Update' : ' Updates');
+            updatesGrid.innerHTML = '';
+            if (!filtered.length) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            emptyState.style.display = 'none';
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'judgment-card';
+                const ext = item.link ? `<a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="j-ext-link">View Order &rarr;</a>` : '';
+                card.innerHTML = `
+                    <div class="j-meta-top"><span class="j-category">${esc(item.category)}</span><span class="j-date">${esc(item.date)}</span></div>
+                    <h3>${esc(item.title)}</h3>
+                    <div class="j-citation-line">${esc(item.citation)}<span class="j-court-sub"> • ${esc(item.court)}${item.bench ? ' ('+esc(item.bench)+')' : ''}</span></div>
+                    <p class="j-issue"><strong>Issue:</strong> ${esc(item.issue)}</p>
+                    <div class="j-details"><p><strong>Held / Takeaway:</strong> ${esc(item.held)}</p></div>
+                    <div class="j-actions"><button class="j-toggle" type="button">Read Holding &amp; Analysis &darr;</button>${ext}</div>`;
+                updatesGrid.appendChild(card);
+            });
+        }
+
+        updatesGrid.addEventListener('click', e => {
+            if (e.target.classList.contains('j-toggle')) {
+                const d = e.target.closest('.judgment-card').querySelector('.j-details');
+                d.classList.toggle('open');
+                e.target.innerHTML = d.classList.contains('open') ? 'Hide Holding &amp; Analysis &uarr;' : 'Read Holding &amp; Analysis &darr;';
+            }
+        });
+
+        document.querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => {
+            document.querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active'));
+            p.classList.add('active');
+            activeCategory = p.dataset.category;
+            renderUpdates();
+        }));
+        searchInput.addEventListener('input', renderUpdates);
+        yearFilter.addEventListener('change', renderUpdates);
+
+        fetch('data/judgements.json?v=' + Date.now())
+            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(d => { judgmentUpdates = Array.isArray(d.updates) ? d.updates : []; })
+            .catch(() => { judgmentUpdates = FALLBACK_UPDATES; })
+            .finally(() => { populateYears(); renderUpdates(); });
+    </script>
+</body>
+</html>
